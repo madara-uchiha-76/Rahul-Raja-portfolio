@@ -1,10 +1,10 @@
-name: Batch 3 CI — Portfolio Structure
+﻿name: Batch 3 & Batch 4 CI — Portfolio Structure
 
 on:
   push:
-    branches: [ batch3-portfolio-structure ]
+    branches: [ batch3-portfolio-structure, batch4-depth-ascii ]
   pull_request:
-    branches: [ batch3-portfolio-structure ]
+    branches: [ batch3-portfolio-structure, batch4-depth-ascii ]
 
 jobs:
   build-and-test:
@@ -81,6 +81,23 @@ jobs:
             if (!html.includes('2030')) process.exit(1);
             console.log('Skills and Education validation passed');
           "
+
+      - name: Validate Three.js r152 module exists and is non-empty
+        run: |
+          node -e "
+            const fs = require('fs');
+            const path = 'vendor/three/three.module.js';
+            if (!fs.existsSync(path)) process.exit(1);
+            const stat = fs.statSync(path);
+            if (stat.size === 0) process.exit(1);
+            const head = fs.readFileSync(path, 'utf8').slice(0, 200);
+            if (!head.includes('REVISION')) process.exit(1);
+            console.log('Three.js module validation passed — file present and non-empty (' + stat.size + ' bytes)');
+          "
+
+      - name: Validate JavaScript module syntax
+        run: |
+          node --check script.js || { echo 'script.js syntax check failed'; exit 1; }
 
       - name: Lint CSS (stylelint)
         run: |

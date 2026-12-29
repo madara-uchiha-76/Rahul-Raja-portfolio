@@ -1,6 +1,6 @@
-/* Batch 2: Cinematic ASCII Hero — Modular ASCII Rendering Engine
- * Batch 3: Portfolio Structure — Section switching logic
- * Batch 4: Three.js r152 integration — native ES module, WebGL failure handling,
+﻿/* Batch 2: Cinematic ASCII Hero â€” Modular ASCII Rendering Engine
+ * Batch 3: Portfolio Structure â€” Section switching logic
+ * Batch 4: Three.js r152 integration â€” native ES module, WebGL failure handling,
  *          ASCII hero preserved as fallback
  *
  * Architecture:
@@ -8,8 +8,8 @@
  *   - AsciiRenderer      : draws title border, subtitle, depth layers onto buffer
  *   - ParticleSystem     : champagne accent particles with mouse interaction
  *   - CinematicHero      : orchestrates render loop, mouse tracking, fallbacks
- *   - PortfolioSections  : Batch 3 — shows/hides portfolio sections via nav
- *   - ThreeJsIntegration : Batch 4 — loads Three.js r152, attempts WebGL init,
+ *   - PortfolioSections  : Batch 3 â€” shows/hides portfolio sections via nav
+ *   - ThreeJsIntegration : Batch 4 â€” loads Three.js r152, attempts WebGL init,
  *                           graceful fallback to ASCII hero on failure
  *
  * Dependencies: three.module.js (vendored locally at vendor/three/three.module.js)
@@ -52,17 +52,17 @@
   failureBanner.className = 'webgl-failure-banner';
   failureBanner.setAttribute('aria-live', 'polite');
   failureBanner.textContent =
-    'WebGL/Three.js unavailable — cinematic ASCII hero active as fallback.';
+    'WebGL/Three.js unavailable â€” cinematic ASCII hero active as fallback.';
   document.body.appendChild(failureBanner);
 
   const successIndicator = document.createElement('div');
   successIndicator.id = 'webgl-success-indicator';
   successIndicator.className = 'webgl-success-indicator';
-  successIndicator.textContent = 'Three.js r152 loaded — WebGL active.';
+  successIndicator.textContent = 'Three.js r152 loaded â€” WebGL active.';
   document.body.appendChild(successIndicator);
 
   // --------------------------------------------------------------------------
-  // AsciiFrameBuffer — reusable 2D character grid
+  // AsciiFrameBuffer â€” reusable 2D character grid
   // --------------------------------------------------------------------------
   class AsciiFrameBuffer {
     constructor(rows, cols) {
@@ -101,7 +101,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // AsciiRenderer — draws cinematic ASCII layers onto the frame buffer
+  // AsciiRenderer â€” draws cinematic ASCII layers onto the frame buffer
   // --------------------------------------------------------------------------
   class AsciiRenderer {
     constructor(buffer, config) {
@@ -123,18 +123,18 @@
     drawBorder() {
       const { ROWS, COLS } = this.config;
       for (let c = 0; c < COLS; c++) {
-        this.buffer.setChar(0, c, 'â”€');
-        this.buffer.setChar(ROWS - 1, c, 'â”€');
+        this.buffer.setChar(0, c, 'Ã¢â€â‚¬');
+        this.buffer.setChar(ROWS - 1, c, 'Ã¢â€â‚¬');
       }
       for (let r = 0; r < ROWS; r++) {
-        this.buffer.setChar(r, 0, 'â”‚');
-        this.buffer.setChar(r, COLS - 1, 'â”‚');
+        this.buffer.setChar(r, 0, 'Ã¢â€â€š');
+        this.buffer.setChar(r, COLS - 1, 'Ã¢â€â€š');
       }
       // Corners
-      this.buffer.setChar(0, 0, 'â”Œ');
-      this.buffer.setChar(0, COLS - 1, 'â”');
-      this.buffer.setChar(ROWS - 1, 0, 'â””');
-      this.buffer.setChar(ROWS - 1, COLS - 1, 'â”˜');
+      this.buffer.setChar(0, 0, 'Ã¢â€Å’');
+      this.buffer.setChar(0, COLS - 1, 'Ã¢â€Â');
+      this.buffer.setChar(ROWS - 1, 0, 'Ã¢â€â€');
+      this.buffer.setChar(ROWS - 1, COLS - 1, 'Ã¢â€Ëœ');
     }
 
     drawTitle() {
@@ -153,21 +153,21 @@
     }
 
     drawDepthGlow() {
-      // Subtle animated depth layer — shifting 'Â·' characters behind the title
+      // Subtle animated depth layer â€” shifting 'Ã‚Â·' characters behind the title
       const { ROWS, COLS } = this.config;
       const depthRow = Math.floor(ROWS / 3) + 1;
       const offset = Math.sin(this.frame * 0.05) * 3;
       for (let c = 0; c < COLS; c++) {
         const phase = (c + this.frame) * 0.1;
         if (Math.abs(Math.sin(phase)) > 0.85) {
-          this.buffer.setChar(depthRow, c, 'Â·');
+          this.buffer.setChar(depthRow, c, 'Ã‚Â·');
         }
       }
     }
   }
 
   // --------------------------------------------------------------------------
-  // ParticleSystem — champagne accent particles with mouse interaction
+  // ParticleSystem â€” champagne accent particles with mouse interaction
   // --------------------------------------------------------------------------
   class ParticleSystem {
     constructor(count, config) {
@@ -244,7 +244,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // CinematicHero — orchestrates the full cinematic experience
+  // CinematicHero â€” orchestrates the full cinematic experience
   // --------------------------------------------------------------------------
   class CinematicHero {
     constructor(canvasEl, config) {
@@ -263,7 +263,7 @@
     }
 
     initMouseTracking() {
-      // Subtle mouse interaction — particles repel from cursor
+      // Subtle mouse interaction â€” particles repel from cursor
       document.addEventListener('mousemove', (e) => {
         const rect = this.canvas.getBoundingClientRect();
         const x = Math.floor(((e.clientX - rect.left) / rect.width) * this.config.COLS);
@@ -332,7 +332,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Batch 4: ThreeJsIntegration — loads Three.js r152, attempts WebGL init,
+  // Batch 4: ThreeJsIntegration â€” loads Three.js r152, attempts WebGL init,
   //          graceful fallback to ASCII hero on failure
   // --------------------------------------------------------------------------
   class ThreeJsIntegration {
@@ -360,18 +360,26 @@
 
         this.webglAvailable = true;
 
-        // Step 2: Three.js is already loaded via <script type="module" src="vendor/three/three.module.js">
-        // Wait for the module to be available on window.THREE
-        const checkThree = () => {
-          if (typeof window.THREE !== 'undefined') {
-            this.threeLoaded = true;
-            this.onWebglAvailable();
-            resolve({ success: true, three: window.THREE });
-          } else {
-            setTimeout(checkThree, 50);
-          }
-        };
-        checkThree();
+                  // Step 2: Load Three.js r152 via native ES module import (bounded)
+          const MODULE_TIMEOUT_MS = 5000;
+          const timeoutId = setTimeout(() => {
+            this.onWebglUnavailable('Three.js module load timed out after ' + MODULE_TIMEOUT_MS + ' ms.');
+            resolve({ success: false, reason: 'module_timeout' });
+          }, MODULE_TIMEOUT_MS);
+
+          import('./vendor/three/three.module.js')
+            .then((threeModule) => {
+              clearTimeout(timeoutId);
+              this.threeLoaded = true;
+              window.THREE = threeModule;
+              this.onWebglAvailable();
+              resolve({ success: true, three: threeModule });
+            })
+            .catch((err) => {
+              clearTimeout(timeoutId);
+              this.onWebglUnavailable('Three.js module load failed: ' + err.message);
+              resolve({ success: false, reason: 'module_load_error', error: err });
+            });
       });
 
       return this.initializationPromise;
@@ -382,7 +390,7 @@
       failureBanner.style.display = 'none';
       successIndicator.style.display = 'block';
 
-      // Minimal Three.js scene setup — no depth shader, no glyph atlas,
+      // Minimal Three.js scene setup â€” no depth shader, no glyph atlas,
       // no portrait processing, no postprocessing (Stage 1 exclusions)
       try {
         const scene = new window.THREE.Scene();
@@ -465,7 +473,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Batch 3: PortfolioSections — show/hide portfolio sections via nav
+  // Batch 3: PortfolioSections â€” show/hide portfolio sections via nav
   // --------------------------------------------------------------------------
   class PortfolioSections {
     constructor() {
@@ -503,7 +511,7 @@
   // Bootstrap
   // --------------------------------------------------------------------------
   if (!canvas) {
-    // No canvas element — show mobile fallback
+    // No canvas element â€” show mobile fallback
     if (fallback) fallback.setAttribute('aria-hidden', 'false');
     // Still initialize Three.js integration
     const threeJs = new ThreeJsIntegration();
@@ -540,3 +548,4 @@
   window.PortfolioSections = PortfolioSections;
   window.ThreeJsIntegration = threeJs;
 })();
+
