@@ -1,10 +1,10 @@
-name: Batch 2 CI — Cinematic ASCII Hero
+name: Batch 3 CI — Portfolio Structure
 
 on:
   push:
-    branches: [ batch2-cinematic-hero ]
+    branches: [ batch3-portfolio-structure ]
   pull_request:
-    branches: [ batch2-cinematic-hero ]
+    branches: [ batch3-portfolio-structure ]
 
 jobs:
   build-and-test:
@@ -24,6 +24,13 @@ jobs:
             if (!html.includes('</html>')) process.exit(1);
             if (!html.includes('id=\"ascii-canvas\"')) process.exit(1);
             if (!html.includes('mobile-fallback')) process.exit(1);
+            if (!html.includes('portfolio-nav')) process.exit(1);
+            if (!html.includes('data-section=\"about\"')) process.exit(1);
+            if (!html.includes('data-section=\"projects\"')) process.exit(1);
+            if (!html.includes('data-section=\"contact\"')) process.exit(1);
+            if (!html.includes('id=\"about\"')) process.exit(1);
+            if (!html.includes('id=\"projects\"')) process.exit(1);
+            if (!html.includes('id=\"contact\"')) process.exit(1);
             console.log('HTML validation passed');
           "
 
@@ -57,11 +64,35 @@ jobs:
             console.log('Batch 2 smoke test passed');
           "
 
+      - name: Run Batch 3 smoke test
+        run: |
+          node -e "
+            const fs = require('fs');
+            const html = fs.readFileSync('index.html', 'utf8');
+            const css = fs.readFileSync('style.css', 'utf8');
+            const js = fs.readFileSync('script.js', 'utf8');
+            if (!html.includes('portfolio-nav')) process.exit(1);
+            if (!html.includes('id=\"about\"')) process.exit(1);
+            if (!html.includes('id=\"projects\"')) process.exit(1);
+            if (!html.includes('id=\"contact\"')) process.exit(1);
+            if (!css.includes('.section')) process.exit(1);
+            if (!css.includes('.nav-link')) process.exit(1);
+            if (!css.includes('.section-title')) process.exit(1);
+            if (!css.includes('.section-content')) process.exit(1);
+            if (!js.includes('PortfolioSections')) process.exit(1);
+            if (!js.includes('switchSection')) process.exit(1);
+            if (!js.includes('AsciiFrameBuffer')) process.exit(1);
+            if (!js.includes('AsciiRenderer')) process.exit(1);
+            if (!js.includes('ParticleSystem')) process.exit(1);
+            if (!js.includes('CinematicHero')) process.exit(1);
+            console.log('Batch 3 smoke test passed');
+          "
+
       - name: Upload CI artifacts
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: batch2-ci-evidence
+          name: batch3-ci-evidence
           path: |
             README.md
             index.html
