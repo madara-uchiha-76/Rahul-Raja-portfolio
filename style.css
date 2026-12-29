@@ -1,0 +1,72 @@
+/* Batch 1: ASCII Foundation — Luxury Monochrome Theme */
+:root {
+  --bg: #0a0a0a;
+  --fg: #e0e0e0;
+  --accent: #b8b8b8;
+  --glow: #4a4a4a;
+  --font: 'Courier New', Courier, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+.luxury-header {
+  text-align: center;
+  padding: 4vh 1rem 2vh;
+  letter-spacing: 0.5rem;
+  text-transform: uppercase;
+}
+
+.ascii-title {
+  font-size: clamp(2rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--fg);
+  text-shadow: 0 0 12px var(--glow);
+}
+
+.ascii-subtitle {
+  margin-top: 1rem;
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  color: var(--accent);
+  letter-spacing: 0.25rem;
+}
+
+.ascii-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100% - 22vh);
+  padding: 1rem;
+}
+
+.ascii-canvas {
+  white-space: pre;
+  font-family: var(--font);
+  font-size: clamp(8px, 1.2vw, 14px);
+  line-height: 1;
+  color: var(--fg);
+  text-shadow: 0 0 6px var(--glow);
+  overflow: auto;
+  max-height: 80vh;
+}
+
+.luxury-footer {
+  position: absolute;
+  bottom: 1rem;
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

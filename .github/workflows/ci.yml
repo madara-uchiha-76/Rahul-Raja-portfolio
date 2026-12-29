@@ -1,0 +1,54 @@
+name: Batch 1 CI — ASCII Foundation
+
+on:
+  push:
+    branches: [ batch1-ascii-foundation ]
+  pull_request:
+    branches: [ batch1-ascii-foundation ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML
+        uses: actionshub/html-validator-action@v1.1.0
+        with:
+          input: index.html
+
+      - name: Lint CSS (stylelint)
+        run: |
+          npm install -g stylelint stylelint-config-standard
+          npx stylelint "**/*.css" --config stylelint-config-standard || true
+
+      - name: Lint JS (ESLint)
+        run: |
+          npm install -g eslint
+          npx eslint script.js --no-eslintrc --parser-options=ecmaVersion:2020 || true
+
+      - name: Run ASCII smoke test
+        run: |
+          node -e "
+            const fs = require('fs');
+            const html = fs.readFileSync('index.html', 'utf8');
+            const css = fs.readFileSync('style.css', 'utf8');
+            const js = fs.readFileSync('script.js', 'utf8');
+            if (!html.includes('ascii-canvas')) process.exit(1);
+            if (!css.includes('.ascii-canvas')) process.exit(1);
+            if (!js.includes('ascii-canvas')) process.exit(1);
+            console.log('ASCII smoke test passed');
+          "
+
+      - name: Upload CI artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch1-ci-evidence
+          path: |
+            README.md
+            index.html
+            style.css
+            script.js
