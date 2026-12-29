@@ -1,12 +1,12 @@
-/* Batch 2: Cinematic ASCII Hero — Modular ASCII Rendering Engine
- * Batch 3: Portfolio Structure — Section switching logic
+﻿/* Batch 2: Cinematic ASCII Hero â€” Modular ASCII Rendering Engine
+ * Batch 3: Portfolio Structure â€” Section switching logic
  *
  * Architecture:
  *   - AsciiFrameBuffer   : mutable 2D character grid with clear/draw/commit
  *   - AsciiRenderer      : draws title border, subtitle, depth layers onto buffer
  *   - ParticleSystem     : champagne accent particles with mouse interaction
  *   - CinematicHero      : orchestrates render loop, mouse tracking, fallbacks
- *   - PortfolioSections  : Batch 3 — shows/hides portfolio sections via nav
+ *   - PortfolioSections  : Batch 3 â€” shows/hides portfolio sections via nav
  *
  * Dependencies: none (vanilla JS, dependency-free)
  */
@@ -21,7 +21,7 @@
     COLS: 80,
     ROWS: 24,
     FRAME_RATE: 30,
-    TITLE: 'RAHUL RAJA',
+    TITLE: 'BALA',
     SUBTITLE: 'Ultra-Luxury 3D Cinematic ASCII Portfolio',
     CHAR_SET: '@%#*+=-:. ',
     PARTICLE_COUNT: 12,
@@ -30,7 +30,7 @@
   };
 
   // --------------------------------------------------------------------------
-  // AsciiFrameBuffer — reusable 2D character grid
+  // AsciiFrameBuffer â€” reusable 2D character grid
   // --------------------------------------------------------------------------
   class AsciiFrameBuffer {
     constructor(rows, cols) {
@@ -69,7 +69,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // AsciiRenderer — draws cinematic ASCII layers onto the frame buffer
+  // AsciiRenderer â€” draws cinematic ASCII layers onto the frame buffer
   // --------------------------------------------------------------------------
   class AsciiRenderer {
     constructor(buffer, config) {
@@ -91,18 +91,18 @@
     drawBorder() {
       const { ROWS, COLS } = this.config;
       for (let c = 0; c < COLS; c++) {
-        this.buffer.setChar(0, c, '─');
-        this.buffer.setChar(ROWS - 1, c, '─');
+        this.buffer.setChar(0, c, 'â”€');
+        this.buffer.setChar(ROWS - 1, c, 'â”€');
       }
       for (let r = 0; r < ROWS; r++) {
-        this.buffer.setChar(r, 0, '│');
-        this.buffer.setChar(r, COLS - 1, '│');
+        this.buffer.setChar(r, 0, 'â”‚');
+        this.buffer.setChar(r, COLS - 1, 'â”‚');
       }
       // Corners
-      this.buffer.setChar(0, 0, '┌');
-      this.buffer.setChar(0, COLS - 1, '┐');
-      this.buffer.setChar(ROWS - 1, 0, '└');
-      this.buffer.setChar(ROWS - 1, COLS - 1, '┘');
+      this.buffer.setChar(0, 0, 'â”Œ');
+      this.buffer.setChar(0, COLS - 1, 'â”');
+      this.buffer.setChar(ROWS - 1, 0, 'â””');
+      this.buffer.setChar(ROWS - 1, COLS - 1, 'â”˜');
     }
 
     drawTitle() {
@@ -121,21 +121,21 @@
     }
 
     drawDepthGlow() {
-      // Subtle animated depth layer — shifting '·' characters behind the title
+      // Subtle animated depth layer â€” shifting 'Â·' characters behind the title
       const { ROWS, COLS } = this.config;
       const depthRow = Math.floor(ROWS / 3) + 1;
       const offset = Math.sin(this.frame * 0.05) * 3;
       for (let c = 0; c < COLS; c++) {
         const phase = (c + this.frame) * 0.1;
         if (Math.abs(Math.sin(phase)) > 0.85) {
-          this.buffer.setChar(depthRow, c, '·');
+          this.buffer.setChar(depthRow, c, 'Â·');
         }
       }
     }
   }
 
   // --------------------------------------------------------------------------
-  // ParticleSystem — champagne accent particles with mouse interaction
+  // ParticleSystem â€” champagne accent particles with mouse interaction
   // --------------------------------------------------------------------------
   class ParticleSystem {
     constructor(count, config) {
@@ -212,7 +212,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // CinematicHero — orchestrates the full cinematic experience
+  // CinematicHero â€” orchestrates the full cinematic experience
   // --------------------------------------------------------------------------
   class CinematicHero {
     constructor(canvasEl, config) {
@@ -231,7 +231,7 @@
     }
 
     initMouseTracking() {
-      // Subtle mouse interaction — particles repel from cursor
+      // Subtle mouse interaction â€” particles repel from cursor
       document.addEventListener('mousemove', (e) => {
         const rect = this.canvas.getBoundingClientRect();
         const x = Math.floor(((e.clientX - rect.left) / rect.width) * this.config.COLS);
@@ -300,7 +300,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Batch 3: PortfolioSections — show/hide portfolio sections via nav
+  // Batch 3: PortfolioSections â€” show/hide portfolio sections via nav
   // --------------------------------------------------------------------------
   class PortfolioSections {
     constructor() {
@@ -341,7 +341,7 @@
   const fallback = document.getElementById('mobile-fallback');
 
   if (!canvas) {
-    // No canvas element — show mobile fallback
+    // No canvas element â€” show mobile fallback
     if (fallback) fallback.setAttribute('aria-hidden', 'false');
     return;
   }

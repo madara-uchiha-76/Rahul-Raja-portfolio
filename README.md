@@ -1,4 +1,4 @@
-# Rahul Raja — Ultra-Luxury 3D Cinematic ASCII Portfolio
+﻿# Bala — Ultra-Luxury 3D Cinematic ASCII Portfolio
 
 > Batch 3: Portfolio Structure
 > Branch: `batch3-portfolio-structure`
@@ -8,14 +8,14 @@ A modular, dependency-free ASCII rendering engine for a cinematic portfolio expe
 
 ## Batch 3 Deliverables
 
-- `index.html` — Added portfolio navigation (Hero, About, Projects, Contact) and section panels (About, Projects, Contact) while preserving Batch 2 cinematic ASCII hero
+- `index.html` — Added portfolio navigation (Hero, My Story, About, Skills, Projects, Education, Contact, Footer) — eight navigation targets — and section panels (About, Projects, Contact) while preserving Batch 2 cinematic ASCII hero
 - `style.css` — Added section visibility, navigation styling, project card, and section title styles; all Batch 2 luxury monochrome theme preserved
 - `script.js` — Added `PortfolioSections` class for section switching via navigation; all Batch 2 classes (`AsciiFrameBuffer`, `AsciiRenderer`, `ParticleSystem`, `CinematicHero`) preserved unchanged
 - `.github/workflows/ci.yml` — Cloud build & test pipeline via GitHub Actions (Batch 2 smoke tests)
 
 ## Batch 2 Deliverables (preserved)
 
-- Cinematic animated ASCII hero with large `RAHUL RAJA` title
+- Cinematic animated ASCII hero with large `BALA` title
 - Depth lighting layer and champagne-colored particle movement
 - Subtle mouse interaction (particle repulsion from cursor)
 - Premium monochrome visual design with restrained champagne accents
@@ -31,7 +31,7 @@ A modular, dependency-free ASCII rendering engine for a cinematic portfolio expe
 ## Features
 
 - Cinematic animated ASCII hero with depth layer and champagne particles
-- Portfolio section navigation (Hero / About / Projects / Contact)
+- Portfolio section navigation (Hero / My Story / About / Skills / Projects / Education / Contact / Footer)
 - Section switching with active state styling
 - Responsive design with mobile static fallback
 - Reduced-motion and low-performance accessibility fallbacks
