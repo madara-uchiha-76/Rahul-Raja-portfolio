@@ -1,4 +1,4 @@
-﻿# Bala — Ultra-Luxury 3D Cinematic ASCII Portfolio
+﻿# Rahul Raja — Ultra-Luxury 3D Cinematic ASCII Portfolio
 
 > Batch 3: Portfolio Structure
 > Branch: `batch3-portfolio-structure`
@@ -15,7 +15,7 @@ A modular, dependency-free ASCII rendering engine for a cinematic portfolio expe
 
 ## Batch 2 Deliverables (preserved)
 
-- Cinematic animated ASCII hero with large `BALA` title
+- Cinematic animated ASCII hero with large `RAHUL RAJA` title
 - Depth lighting layer and champagne-colored particle movement
 - Subtle mouse interaction (particle repulsion from cursor)
 - Premium monochrome visual design with restrained champagne accents
@@ -51,3 +51,5 @@ A modular, dependency-free ASCII rendering engine for a cinematic portfolio expe
 ---
 
 *Built by JARVIS for Boss bala*
+
+

@@ -21,7 +21,7 @@
     COLS: 80,
     ROWS: 24,
     FRAME_RATE: 30,
-    TITLE: 'BALA',
+    TITLE: 'RAHUL RAJA',
     SUBTITLE: 'Ultra-Luxury 3D Cinematic ASCII Portfolio',
     CHAR_SET: '@%#*+=-:. ',
     PARTICLE_COUNT: 12,
@@ -367,3 +367,4 @@
   window.CinematicHero = { instance: hero, Config: CONFIG };
   window.PortfolioSections = PortfolioSections;
 })();
+
