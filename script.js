@@ -1,10 +1,12 @@
 /* Batch 2: Cinematic ASCII Hero — Modular ASCII Rendering Engine
+ * Batch 3: Portfolio Structure — Section switching logic
  *
  * Architecture:
  *   - AsciiFrameBuffer   : mutable 2D character grid with clear/draw/commit
  *   - AsciiRenderer      : draws title border, subtitle, depth layers onto buffer
  *   - ParticleSystem     : champagne accent particles with mouse interaction
  *   - CinematicHero      : orchestrates render loop, mouse tracking, fallbacks
+ *   - PortfolioSections  : Batch 3 — shows/hides portfolio sections via nav
  *
  * Dependencies: none (vanilla JS, dependency-free)
  */
@@ -298,6 +300,41 @@
   }
 
   // --------------------------------------------------------------------------
+  // Batch 3: PortfolioSections — show/hide portfolio sections via nav
+  // --------------------------------------------------------------------------
+  class PortfolioSections {
+    constructor() {
+      this.navLinks = document.querySelectorAll('.nav-link');
+      this.sections = document.querySelectorAll('.section');
+      this.init();
+    }
+
+    init() {
+      this.navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetSection = link.getAttribute('data-section');
+          this.switchSection(targetSection);
+        });
+      });
+    }
+
+    switchSection(targetSection) {
+      // Update nav active state
+      this.navLinks.forEach(link => {
+        const isActive = link.getAttribute('data-section') === targetSection;
+        link.classList.toggle('active', isActive);
+      });
+
+      // Show/hide sections
+      this.sections.forEach(section => {
+        const isTarget = section.id === targetSection;
+        section.classList.toggle('active', isTarget);
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
   // Bootstrap
   // --------------------------------------------------------------------------
   const canvas = document.getElementById('ascii-canvas');
@@ -323,6 +360,10 @@
   const hero = new CinematicHero(canvas, CONFIG);
   hero.start();
 
+  // Batch 3: Initialize portfolio section switching
+  new PortfolioSections();
+
   // Expose for external control / testing
   window.CinematicHero = { instance: hero, Config: CONFIG };
+  window.PortfolioSections = PortfolioSections;
 })();
