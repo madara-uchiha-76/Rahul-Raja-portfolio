@@ -1,5 +1,6 @@
 /* Batch 2: Cinematic ASCII Hero — Luxury Monochrome with Champagne Accents */
 /* Batch 3: Portfolio Structure — Section layouts & navigation */
+/* Batch 4: Three.js WebGL canvas & failure handling styles */
 /* All Batch 2 styles preserved below; Batch 3 additions appended */
 
 :root {
@@ -285,4 +286,87 @@ html, body {
 
 .education-list li strong {
   color: var(--fg);
+}
+
+/* ============================================================
+   BATCH 4: Three.js WebGL Canvas & Failure Handling Styles
+   ============================================================ */
+
+/* WebGL canvas container — hidden by default, shown only when WebGL succeeds */
+.webgl-container {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  z-index: 5;
+}
+
+.webgl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* WebGL failure banner — shown when WebGL/Three.js fails to initialize */
+.webgl-failure-banner {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.5rem;
+  background: rgba(139, 0, 0, 0.85);
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  z-index: 20;
+  text-align: center;
+  max-width: 90vw;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* WebGL success indicator — brief confirmation */
+.webgl-success-indicator {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 128, 0, 0.8);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  z-index: 20;
+  animation: fadeOut 3s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+  0%, 60% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); display: none; }
+}
+
+/* When WebGL is active, hide ASCII canvas and show WebGL canvas */
+.webgl-active .ascii-container {
+  display: none;
+}
+
+.webgl-active .webgl-container {
+  display: block;
+}
+
+/* When WebGL fails, show ASCII fallback */
+.webgl-failed .ascii-container {
+  display: flex;
+}
+
+.webgl-failed .mobile-fallback {
+  display: flex;
+}
+
+.webgl-failed .ascii-canvas {
+  display: block;
 }
