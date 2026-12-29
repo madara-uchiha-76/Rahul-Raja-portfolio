@@ -1,10 +1,13 @@
-/* Batch 1: ASCII Foundation — Luxury Monochrome Theme */
+/* Batch 2: Cinematic ASCII Hero — Luxury Monochrome with Champagne Accents */
 :root {
   --bg: #0a0a0a;
   --fg: #e0e0e0;
   --accent: #b8b8b8;
+  --champagne: #d4c7b5;
   --glow: #4a4a4a;
   --font: 'Courier New', Courier, monospace;
+  --canvas-cols: 80;
+  --canvas-rows: 24;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,6 +32,12 @@ html, body {
   font-weight: 700;
   color: var(--fg);
   text-shadow: 0 0 12px var(--glow);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.ascii-title.champagne {
+  color: var(--champagne);
+  text-shadow: 0 0 18px rgba(212, 199, 181, 0.6);
 }
 
 .ascii-subtitle {
@@ -44,6 +53,7 @@ html, body {
   align-items: center;
   height: calc(100% - 22vh);
   padding: 1rem;
+  position: relative;
 }
 
 .ascii-canvas {
@@ -55,6 +65,7 @@ html, body {
   text-shadow: 0 0 6px var(--glow);
   overflow: auto;
   max-height: 80vh;
+  will-change: transform;
 }
 
 .luxury-footer {
@@ -67,6 +78,75 @@ html, body {
   letter-spacing: 0.1rem;
 }
 
+/* Mobile fallback panel */
+.mobile-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(10, 10, 10, 0.95);
+}
+
+.fallback-ascii {
+  font-family: var(--font);
+  font-size: clamp(10px, 3vw, 16px);
+  line-height: 1.6;
+  color: var(--champagne);
+  white-space: pre;
+  margin-bottom: 1rem;
+}
+
+.fallback-note {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  color: var(--accent);
+  letter-spacing: 0.1rem;
+}
+
+/* Champagne accent particles */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--champagne);
+  opacity: 0;
+  animation: particleFade 4s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes particleFade {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* Reduced motion — disable all animations */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01s !important;
+  }
+  .particle { display: none !important; }
+  .ascii-title { text-shadow: none; }
+  .ascii-canvas { text-shadow: none; }
+}
+
+/* Low-performance fallback — reduce canvas intensity */
+.low-perf .ascii-canvas {
+  text-shadow: none;
+}
+.low-perf .particle { display: none; }
+
+/* Responsive: stack header and canvas on small screens */
+@media (max-width: 600px) {
+  .luxury-header { padding: 3vh 0.5rem 1.5rem; }
+  .ascii-title { font-size: clamp(1.5rem, 10vw, 3rem); letter-spacing: 0.25rem; }
+  .ascii-subtitle { font-size: clamp(0.75rem, 3vw, 1.1rem); letter-spacing: 0.1rem; }
+  .ascii-container { height: auto; min-height: 60vh; padding: 0.5rem; }
+  .ascii-canvas { font-size: clamp(6px, 2vw, 10px); max-height: 50vh; }
+  .mobile-fallback { display: flex; }
+  .ascii-canvas { display: none; }
 }
