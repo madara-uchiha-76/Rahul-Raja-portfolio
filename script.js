@@ -1,14 +1,18 @@
-﻿/* Batch 2: Cinematic ASCII Hero â€” Modular ASCII Rendering Engine
- * Batch 3: Portfolio Structure â€” Section switching logic
+/* Batch 2: Cinematic ASCII Hero — Modular ASCII Rendering Engine
+ * Batch 3: Portfolio Structure — Section switching logic
+ * Batch 4: Three.js r152 integration — native ES module, WebGL failure handling,
+ *          ASCII hero preserved as fallback
  *
  * Architecture:
  *   - AsciiFrameBuffer   : mutable 2D character grid with clear/draw/commit
  *   - AsciiRenderer      : draws title border, subtitle, depth layers onto buffer
  *   - ParticleSystem     : champagne accent particles with mouse interaction
  *   - CinematicHero      : orchestrates render loop, mouse tracking, fallbacks
- *   - PortfolioSections  : Batch 3 â€” shows/hides portfolio sections via nav
+ *   - PortfolioSections  : Batch 3 — shows/hides portfolio sections via nav
+ *   - ThreeJsIntegration : Batch 4 — loads Three.js r152, attempts WebGL init,
+ *                           graceful fallback to ASCII hero on failure
  *
- * Dependencies: none (vanilla JS, dependency-free)
+ * Dependencies: three.module.js (vendored locally at vendor/three/three.module.js)
  */
 
 (function () {
@@ -30,7 +34,35 @@
   };
 
   // --------------------------------------------------------------------------
-  // AsciiFrameBuffer â€” reusable 2D character grid
+  // DOM Elements
+  // --------------------------------------------------------------------------
+  const canvas = document.getElementById('ascii-canvas');
+  const fallback = document.getElementById('mobile-fallback');
+  const webglContainer = document.createElement('div');
+  webglContainer.id = 'webgl-container';
+  webglContainer.className = 'webgl-container';
+  const webglCanvas = document.createElement('canvas');
+  webglCanvas.id = 'webgl-canvas';
+  webglCanvas.className = 'webgl-canvas';
+  webglContainer.appendChild(webglCanvas);
+  document.body.appendChild(webglContainer);
+
+  const failureBanner = document.createElement('div');
+  failureBanner.id = 'webgl-failure-banner';
+  failureBanner.className = 'webgl-failure-banner';
+  failureBanner.setAttribute('aria-live', 'polite');
+  failureBanner.textContent =
+    'WebGL/Three.js unavailable — cinematic ASCII hero active as fallback.';
+  document.body.appendChild(failureBanner);
+
+  const successIndicator = document.createElement('div');
+  successIndicator.id = 'webgl-success-indicator';
+  successIndicator.className = 'webgl-success-indicator';
+  successIndicator.textContent = 'Three.js r152 loaded — WebGL active.';
+  document.body.appendChild(successIndicator);
+
+  // --------------------------------------------------------------------------
+  // AsciiFrameBuffer — reusable 2D character grid
   // --------------------------------------------------------------------------
   class AsciiFrameBuffer {
     constructor(rows, cols) {
@@ -69,7 +101,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // AsciiRenderer â€” draws cinematic ASCII layers onto the frame buffer
+  // AsciiRenderer — draws cinematic ASCII layers onto the frame buffer
   // --------------------------------------------------------------------------
   class AsciiRenderer {
     constructor(buffer, config) {
@@ -121,7 +153,7 @@
     }
 
     drawDepthGlow() {
-      // Subtle animated depth layer â€” shifting 'Â·' characters behind the title
+      // Subtle animated depth layer — shifting 'Â·' characters behind the title
       const { ROWS, COLS } = this.config;
       const depthRow = Math.floor(ROWS / 3) + 1;
       const offset = Math.sin(this.frame * 0.05) * 3;
@@ -135,7 +167,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // ParticleSystem â€” champagne accent particles with mouse interaction
+  // ParticleSystem — champagne accent particles with mouse interaction
   // --------------------------------------------------------------------------
   class ParticleSystem {
     constructor(count, config) {
@@ -212,7 +244,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // CinematicHero â€” orchestrates the full cinematic experience
+  // CinematicHero — orchestrates the full cinematic experience
   // --------------------------------------------------------------------------
   class CinematicHero {
     constructor(canvasEl, config) {
@@ -231,7 +263,7 @@
     }
 
     initMouseTracking() {
-      // Subtle mouse interaction â€” particles repel from cursor
+      // Subtle mouse interaction — particles repel from cursor
       document.addEventListener('mousemove', (e) => {
         const rect = this.canvas.getBoundingClientRect();
         const x = Math.floor(((e.clientX - rect.left) / rect.width) * this.config.COLS);
@@ -300,7 +332,140 @@
   }
 
   // --------------------------------------------------------------------------
-  // Batch 3: PortfolioSections â€” show/hide portfolio sections via nav
+  // Batch 4: ThreeJsIntegration — loads Three.js r152, attempts WebGL init,
+  //          graceful fallback to ASCII hero on failure
+  // --------------------------------------------------------------------------
+  class ThreeJsIntegration {
+    constructor() {
+      this.threeLoaded = false;
+      this.webglAvailable = false;
+      this.initializationPromise = null;
+    }
+
+    init() {
+      if (this.initializationPromise) return this.initializationPromise;
+
+      this.initializationPromise = new Promise((resolve) => {
+        // Step 1: Check WebGL availability
+        const webglCheckCanvas = document.createElement('canvas');
+        const webglContext =
+          webglCheckCanvas.getContext('webgl') ||
+          webglCheckCanvas.getContext('experimental-webgl');
+
+        if (!webglContext) {
+          this.onWebglUnavailable('WebGL context not available in this browser.');
+          resolve({ success: false, reason: 'no_webgl' });
+          return;
+        }
+
+        this.webglAvailable = true;
+
+        // Step 2: Three.js is already loaded via <script type="module" src="vendor/three/three.module.js">
+        // Wait for the module to be available on window.THREE
+        const checkThree = () => {
+          if (typeof window.THREE !== 'undefined') {
+            this.threeLoaded = true;
+            this.onWebglAvailable();
+            resolve({ success: true, three: window.THREE });
+          } else {
+            setTimeout(checkThree, 50);
+          }
+        };
+        checkThree();
+      });
+
+      return this.initializationPromise;
+    }
+
+    onWebglAvailable() {
+      document.documentElement.classList.add('webgl-active');
+      failureBanner.style.display = 'none';
+      successIndicator.style.display = 'block';
+
+      // Minimal Three.js scene setup — no depth shader, no glyph atlas,
+      // no portrait processing, no postprocessing (Stage 1 exclusions)
+      try {
+        const scene = new window.THREE.Scene();
+        const camera = new window.THREE.PerspectiveCamera(
+          75,
+          webglCanvas.clientWidth / webglCanvas.clientHeight || 1,
+          0.1,
+          1000
+        );
+        const renderer = new window.THREE.WebGLRenderer({
+          canvas: webglCanvas,
+          antialias: true,
+          alpha: true,
+        });
+        renderer.setSize(
+          webglCanvas.clientWidth || window.innerWidth,
+          webglCanvas.clientHeight || window.innerHeight
+        );
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        camera.position.z = 5;
+
+        const geometry = new window.THREE.BoxGeometry(1, 1, 1);
+        const material = new window.THREE.MeshNormalMaterial();
+        const cube = new window.THREE.Mesh(geometry, material);
+        scene.add(cube);
+
+        const ambientLight = new window.THREE.AmbientLight(0x404040, 1);
+        scene.add(ambientLight);
+
+        const pointLight = new window.THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        // Minimal render loop
+        const animate = () => {
+          if (!this.webglAvailable) return;
+          requestAnimationFrame(animate);
+          cube.rotation.x += 0.01;
+          cube.rotation.y += 0.01;
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+          if (!this.webglAvailable) return;
+          camera.aspect =
+            webglCanvas.clientWidth / webglCanvas.clientHeight || 1;
+          camera.updateProjectionMatrix();
+          renderer.setSize(
+            webglCanvas.clientWidth || window.innerWidth,
+            webglCanvas.clientHeight || window.innerHeight
+          );
+        });
+      } catch (err) {
+        console.error('Three.js scene initialization failed:', err);
+        this.onWebglUnavailable(
+          'Three.js scene initialization failed: ' + err.message
+        );
+      }
+    }
+
+    onWebglUnavailable(reason) {
+      document.documentElement.classList.add('webgl-failed');
+      document.documentElement.classList.remove('webgl-active');
+      webglContainer.style.display = 'none';
+      failureBanner.style.display = 'block';
+      successIndicator.style.display = 'none';
+      console.warn('WebGL/Three.js unavailable:', reason);
+
+      // Ensure ASCII hero is visible as fallback
+      if (canvas) {
+        canvas.style.display = 'block';
+      }
+      if (fallback) {
+        fallback.setAttribute('aria-hidden', 'false');
+      }
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Batch 3: PortfolioSections — show/hide portfolio sections via nav
   // --------------------------------------------------------------------------
   class PortfolioSections {
     constructor() {
@@ -310,7 +475,7 @@
     }
 
     init() {
-      this.navLinks.forEach(link => {
+      this.navLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const targetSection = link.getAttribute('data-section');
@@ -321,13 +486,13 @@
 
     switchSection(targetSection) {
       // Update nav active state
-      this.navLinks.forEach(link => {
+      this.navLinks.forEach((link) => {
         const isActive = link.getAttribute('data-section') === targetSection;
         link.classList.toggle('active', isActive);
       });
 
       // Show/hide sections
-      this.sections.forEach(section => {
+      this.sections.forEach((section) => {
         const isTarget = section.id === targetSection;
         section.classList.toggle('active', isTarget);
       });
@@ -337,12 +502,12 @@
   // --------------------------------------------------------------------------
   // Bootstrap
   // --------------------------------------------------------------------------
-  const canvas = document.getElementById('ascii-canvas');
-  const fallback = document.getElementById('mobile-fallback');
-
   if (!canvas) {
-    // No canvas element â€” show mobile fallback
+    // No canvas element — show mobile fallback
     if (fallback) fallback.setAttribute('aria-hidden', 'false');
+    // Still initialize Three.js integration
+    const threeJs = new ThreeJsIntegration();
+    threeJs.init();
     return;
   }
 
@@ -354,6 +519,9 @@
     canvas.textContent = buffer.toString();
     canvas.style.textShadow = 'none';
     if (fallback) fallback.setAttribute('aria-hidden', 'false');
+    // Still initialize Three.js integration
+    const threeJs = new ThreeJsIntegration();
+    threeJs.init();
     return;
   }
 
@@ -363,8 +531,12 @@
   // Batch 3: Initialize portfolio section switching
   new PortfolioSections();
 
+  // Batch 4: Initialize Three.js integration (graceful fallback to ASCII)
+  const threeJs = new ThreeJsIntegration();
+  threeJs.init();
+
   // Expose for external control / testing
   window.CinematicHero = { instance: hero, Config: CONFIG };
   window.PortfolioSections = PortfolioSections;
+  window.ThreeJsIntegration = threeJs;
 })();
-
