@@ -1,4 +1,7 @@
 /* Batch 2: Cinematic ASCII Hero — Luxury Monochrome with Champagne Accents */
+/* Batch 3: Portfolio Structure — Section layouts & navigation */
+/* All Batch 2 styles preserved below; Batch 3 additions appended */
+
 :root {
   --bg: #0a0a0a;
   --fg: #e0e0e0;
@@ -149,4 +152,92 @@ html, body {
   .ascii-canvas { font-size: clamp(6px, 2vw, 10px); max-height: 50vh; }
   .mobile-fallback { display: flex; }
   .ascii-canvas { display: none; }
+}
+
+/* ============================================================
+   BATCH 3: Portfolio Structure Styles
+   ============================================================ */
+
+/* Navigation bar */
+.portfolio-nav {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: var(--champagne);
+  border-color: var(--champagne);
+  background: rgba(212, 199, 181, 0.1);
+}
+
+.nav-link.active {
+  color: var(--fg);
+  border-color: var(--fg);
+  background: rgba(224, 224, 224, 0.1);
+}
+
+/* Section visibility */
+.section {
+  display: none;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section.active {
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--fg);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.25rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--glow);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.section-content {
+  color: var(--accent);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  line-height: 1.7;
+  letter-spacing: 0.1rem;
+  padding: 1rem;
+}
+
+.project-card {
+  background: rgba(224, 224, 224, 0.03);
+  border: 1px solid var(--glow);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.project-card h3 {
+  color: var(--champagne);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  margin-bottom: 0.5rem;
+}
+
+.project-card p {
+  color: var(--accent);
+  font-size: clamp(0.85rem, 2vw, 1rem);
 }
