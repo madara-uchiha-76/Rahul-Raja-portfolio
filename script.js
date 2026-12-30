@@ -42,6 +42,7 @@
     REDUCED_MOTION: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     // Batch 4 Stage 2 — depth ASCII renderer
     DEPTH_COLS: 120,          // horizontal character cells of the ASCII output
+    DEPTH_ROWS: 30,           // vertical character cells of the ASCII output
     DEPTH_NEAR: 0.1,
     DEPTH_FAR: 100,
     DEPTH_FRAME_INTERVAL_MS: 1000 / 30,
@@ -394,6 +395,20 @@
       webglCanvas.addEventListener('webglcontextlost', this.onContextLost);
 
       this.running = true;
+
+      // Reduced-motion mode: render ONE static depth frame and never schedule
+      // requestAnimationFrame — no continuous animation loop in this mode.
+      if (this.config.REDUCED_MOTION) {
+        try {
+          this.updateScene();
+          this.renderDepth();
+          this.buildAsciiFrame();
+        } catch (err) {
+          console.error('DepthAsciiEngine static frame failed:', err);
+        }
+        return;
+      }
+
       this.animationId = requestAnimationFrame((t) => this.frame(t));
     }
 
@@ -563,6 +578,9 @@
     }
 
     updateScene() {
+      // Reduced motion: freeze the scene — no rotation updates.
+      if (this.config.REDUCED_MOTION) return;
+
       const knot = this.sceneMeshes[0];
       if (knot) {
         knot.rotation.x += 0.006;
@@ -811,6 +829,7 @@
     canvas.textContent = buffer.toString();
     canvas.style.textShadow = 'none';
     if (fallback) fallback.setAttribute('aria-hidden', 'false');
+    new PortfolioSections();
     const threeJs = new ThreeJsIntegration();
     threeJs.init();
     return;
