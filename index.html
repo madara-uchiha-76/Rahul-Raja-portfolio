@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahul Raja — Ultra-Luxury Cinematic ASCII Portfolio</title>
+  <meta name="description" content="B.E. Mechanical Engineering student at Ramco Institute of Technology, building ultra-luxury digital experiences.">
+  <meta name="keywords" content="portfolio, ascii art, three.js, webgl, mechanical engineering, creative coding">
+  <meta name="author" content="Rahul Raja">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rahul Raja — Ultra-Luxury 3D Cinematic ASCII Portfolio">
+  <meta property="og:description" content="B.E. Mechanical Engineering student at Ramco Institute of Technology, building ultra-luxury digital experiences.">
+  <meta property="og:url" content="https://madara-uchiha-76.github.io/Rahul-Raja-portfolio/">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rahul Raja — Ultra-Luxury 3D Cinematic ASCII Portfolio">
+  <meta name="twitter:description" content="B.E. Mechanical Engineering student at Ramco Institute of Technology, building ultra-luxury digital experiences.">
+  <meta name="twitter:handle" content="@madara_uchiha76">
+  <link rel="canonical" href="https://madara-uchiha-76.github.io/Rahul-Raja-portfolio/">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="vendor/three/three.module.js" as="script" type="module">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <header class="luxury-header">
+    <h1 class="ascii-title" id="ascii-title">RAHUL RAJA</h1>
+    <p class="ascii-subtitle">Ultra-Luxury 3D Cinematic ASCII Portfolio</p>
+    <nav class="portfolio-nav" role="navigation" aria-label="Portfolio sections">
+      <a href="#hero" class="nav-link active" data-section="hero">Hero</a>
+      <a href="#my-story" class="nav-link" data-section="my-story">My Story</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#education" class="nav-link" data-section="education">Education</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      <a href="#footer" class="nav-link" data-section="footer">Footer</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+      <span class="theme-text">Theme</span>
+    </button>
+  </header>
+
+  <main id="main-content" class="ascii-container" aria-label="Portfolio canvas">
+    <section id="hero" class="hero-section section active" aria-labelledby="hero-title">
+      <h2 id="hero-title" class="visually-hidden">Hero Section</h2>
+      <pre id="ascii-canvas" class="ascii-canvas" role="region" aria-live="polite" aria-label="Animated ASCII art"></pre>
+      <section id="mobile-fallback" class="mobile-fallback" aria-hidden="true">
+        <pre class="fallback-ascii">RRRRRR   AAAAA   HH   HH   UU   UU   L        LLLLL   AAAAA   JJJJJ   AAAAA
+R    R   A   A   HH   HH   UU   UU   L           L    A   A     J     A   A
+RRRRR    AAAAA   HHHHHH   UU   UU   L           L    AAAAA     J     AAAAA
+R   R    A   A   HH   HH   UU   UU   L           L    A   A   J J     A   A
+R    R   A   A   HH   HH    UUUU    LLLLLL    LLLLL    A   A   JJJ     A   A</pre>
+        <p class="fallback-note">Animated hero unavailable on this device — static preview shown.</p>
+      </section>
+    </section>
+
+    <section id="my-story" class="portfolio-section section" aria-labelledby="my-story-title">
+      <h2 id="my-story-title" class="section-title">My Story</h2>
+      <div class="section-content">
+        <p>I am Rahul Raja, a B.E. Mechanical Engineering student at Ramco Institute of Technology, building ultra-luxury digital experiences.</p>
+      </div>
+    </section>
+
+    <section id="about" class="portfolio-section section" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">About</h2>
+      <div class="section-content">
+        <p>B.E. Mechanical Engineering student at Ramco Institute of Technology (Expected 2030), building ultra-luxury digital experiences.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="portfolio-section section" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section-title">Skills</h2>
+      <div class="section-content">
+        <ul class="skills-list">
+          <li>Mechanical Engineering</li>
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>ASCII Rendering</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="portfolio-section section" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Projects</h2>
+      <div class="section-content">
+        <div class="project-card" data-project="language-tutor">
+          <h3>Language Tutor</h3>
+          <p>A multilingual language-learning platform concept featuring structured CEFR learning paths and an AI tutor.</p>
+          <button class="project-modal-trigger" aria-label="View Language Tutor details">View Details</button>
+        </div>
+        <div class="project-card" data-project="crownshard">
+          <h3>Crownshard</h3>
+          <p>Creative game development studio identity and digital presence.</p>
+          <button class="project-modal-trigger" aria-label="View Crownshard details">View Details</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="portfolio-section section" aria-labelledby="education-title">
+      <h2 id="education-title" class="section-title">Education</h2>
+      <div class="section-content">
+        <ul class="education-list">
+          <li><strong>B.E. Mechanical Engineering</strong> — Ramco Institute of Technology (Expected 2030)</li>
+          <li><strong>Higher Secondary</strong> — P.A.C.M. Higher Secondary School, Rajapalayam (Completed 2025)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="portfolio-section section" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+      <div class="section-content">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contact-name">Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="contact-name" name="name" required minlength="2" maxlength="80" autocomplete="name">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="contact-email" name="email" required maxlength="80" autocomplete="email">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Subject <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="contact-subject" name="subject" required minlength="5" maxlength="120">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" required minlength="20" maxlength="2000" rows="5"></textarea>
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+          <div class="form-notice" aria-live="polite" hidden>Demo mode - no backend connected.</div>
+          <button type="submit" class="submit-btn">Send Message</button>
+          <div class="form-status" aria-live="polite" hidden></div>
+        </form>
+        <p class="contact-info">Email: brdevteam25@gmail.com</p>
+        <p class="contact-info">GitHub: github.com/madara-uchiha-76</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="luxury-footer section" aria-labelledby="footer-title">
+    <h2 id="footer-title" class="visually-hidden">Footer</h2>
+    <p>Batch 5 — Cinematic Interactions • Checkpoint batch5-cinematic-interactions-2027-01-02</p>
+  </footer>
+
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" tabindex="-1"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="vendor/three/three.module.js"></script>
+  <script type="module" src="config.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
