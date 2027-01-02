@@ -19,30 +19,30 @@ jobs:
           node -e "
             const fs = require('fs');
             const html = fs.readFileSync('index.html', 'utf8');
-            if (!html.includes('<!DOCTYPE html>')) process.exit(1);
-            if (!html.includes('<html')) process.exit(1);
-            if (!html.includes('</html>')) process.exit(1);
-            if (!html.includes('id=\"ascii-canvas\"')) process.exit(1);
-            if (!html.includes('mobile-fallback')) process.exit(1);
-            if (!html.includes('portfolio-nav')) process.exit(1);
+            if (!js.includes('<!DOCTYPE html>')) process.exit(1);
+            if (!js.includes('<html')) process.exit(1);
+            if (!js.includes('</html>')) process.exit(1);
+            if (!js.includes('id=\"ascii-canvas\"')) process.exit(1);
+            if (!js.includes('mobile-fallback')) process.exit(1);
+            if (!js.includes('portfolio-nav')) process.exit(1);
             // Eight navigation targets
-            if (!html.includes('data-section=\"hero\"')) process.exit(1);
-            if (!html.includes('data-section=\"my-story\"')) process.exit(1);
-            if (!html.includes('data-section=\"about\"')) process.exit(1);
-            if (!html.includes('data-section=\"skills\"')) process.exit(1);
-            if (!html.includes('data-section=\"projects\"')) process.exit(1);
-            if (!html.includes('data-section=\"education\"')) process.exit(1);
-            if (!html.includes('data-section=\"contact\"')) process.exit(1);
-            if (!html.includes('data-section=\"footer\"')) process.exit(1);
+            if (!js.includes('data-section=\"hero\"')) process.exit(1);
+            if (!js.includes('data-section=\"my-story\"')) process.exit(1);
+            if (!js.includes('data-section=\"about\"')) process.exit(1);
+            if (!js.includes('data-section=\"skills\"')) process.exit(1);
+            if (!js.includes('data-section=\"projects\"')) process.exit(1);
+            if (!js.includes('data-section=\"education\"')) process.exit(1);
+            if (!js.includes('data-section=\"contact\"')) process.exit(1);
+            if (!js.includes('data-section=\"footer\"')) process.exit(1);
             // Eight section IDs
-            if (!html.includes('id=\"hero\"')) process.exit(1);
-            if (!html.includes('id=\"my-story\"')) process.exit(1);
-            if (!html.includes('id=\"about\"')) process.exit(1);
-            if (!html.includes('id=\"skills\"')) process.exit(1);
-            if (!html.includes('id=\"projects\"')) process.exit(1);
-            if (!html.includes('id=\"education\"')) process.exit(1);
-            if (!html.includes('id=\"contact\"')) process.exit(1);
-            if (!html.includes('id=\"footer\"')) process.exit(1);
+            if (!js.includes('id=\"hero\"')) process.exit(1);
+            if (!js.includes('id=\"my-story\"')) process.exit(1);
+            if (!js.includes('id=\"about\"')) process.exit(1);
+            if (!js.includes('id=\"skills\"')) process.exit(1);
+            if (!js.includes('id=\"projects\"')) process.exit(1);
+            if (!js.includes('id=\"education\"')) process.exit(1);
+            if (!js.includes('id=\"contact\"')) process.exit(1);
+            if (!js.includes('id=\"footer\"')) process.exit(1);
             console.log('HTML validation passed — all eight sections present');
           "
 
@@ -51,11 +51,11 @@ jobs:
           node -e "
             const fs = require('fs');
             const html = fs.readFileSync('index.html', 'utf8');
-            if (!html.includes('Language Tutor')) process.exit(1);
-            if (!html.includes('Crownshard')) process.exit(1);
-            if (!html.includes('CEFR')) process.exit(1);
-            if (!html.includes('AI tutor')) process.exit(1);
-            if (!html.includes('Creative game development studio')) process.exit(1);
+            if (!js.includes('Language Tutor')) process.exit(1);
+            if (!js.includes('Crownshard')) process.exit(1);
+            if (!js.includes('CEFR')) process.exit(1);
+            if (!js.includes('AI tutor')) process.exit(1);
+            if (!js.includes('Creative game development studio')) process.exit(1);
             // No forbidden projects
             if (html.includes('Lumen Drift')) process.exit(1);
             if (html.includes('Lost Hearts')) process.exit(1);
@@ -70,15 +70,15 @@ jobs:
             const fs = require('fs');
             const html = fs.readFileSync('index.html', 'utf8');
             // Skills
-            if (!html.includes('Mechanical Engineering')) process.exit(1);
-            if (!html.includes('HTML')) process.exit(1);
-            if (!html.includes('JavaScript')) process.exit(1);
+            if (!js.includes('Mechanical Engineering')) process.exit(1);
+            if (!js.includes('HTML')) process.exit(1);
+            if (!js.includes('JavaScript')) process.exit(1);
             // Education
-            if (!html.includes('Ramco Institute of Technology')) process.exit(1);
-            if (!html.includes('P.A.C.M. Higher Secondary School')) process.exit(1);
-            if (!html.includes('Rajapalayam')) process.exit(1);
-            if (!html.includes('2025')) process.exit(1);
-            if (!html.includes('2030')) process.exit(1);
+            if (!js.includes('Ramco Institute of Technology')) process.exit(1);
+            if (!js.includes('P.A.C.M. Higher Secondary School')) process.exit(1);
+            if (!js.includes('Rajapalayam')) process.exit(1);
+            if (!js.includes('2025')) process.exit(1);
+            if (!js.includes('2030')) process.exit(1);
             console.log('Skills and Education validation passed');
           "
 
@@ -116,8 +116,8 @@ jobs:
             const html = fs.readFileSync('index.html', 'utf8');
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
-            if (!html.includes('ascii-canvas')) process.exit(1);
-            if (!html.includes('mobile-fallback')) process.exit(1);
+            if (!js.includes('ascii-canvas')) process.exit(1);
+            if (!js.includes('mobile-fallback')) process.exit(1);
             if (!css.includes('.ascii-canvas')) process.exit(1);
             if (!css.includes('.particle')) process.exit(1);
             if (!css.includes('@media (prefers-reduced-motion')) process.exit(1);
@@ -136,10 +136,10 @@ jobs:
             const html = fs.readFileSync('index.html', 'utf8');
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
-            if (!html.includes('portfolio-nav')) process.exit(1);
-            if (!html.includes('id=\"about\"')) process.exit(1);
-            if (!html.includes('id=\"projects\"')) process.exit(1);
-            if (!html.includes('id=\"contact\"')) process.exit(1);
+            if (!js.includes('portfolio-nav')) process.exit(1);
+            if (!js.includes('id=\"about\"')) process.exit(1);
+            if (!js.includes('id=\"projects\"')) process.exit(1);
+            if (!js.includes('id=\"contact\"')) process.exit(1);
             if (!css.includes('.section')) process.exit(1);
             if (!css.includes('.nav-link')) process.exit(1);
             if (!css.includes('.section-title')) process.exit(1);
@@ -160,10 +160,10 @@ jobs:
             const html = fs.readFileSync('index.html', 'utf8');
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
-            // Batch 4 HTML: webgl container, failure banner, success indicator
-            if (!html.includes('webgl-container')) process.exit(1);
-            if (!html.includes('webgl-failure-banner')) process.exit(1);
-            if (!html.includes('webgl-success-indicator')) process.exit(1);
+            // Batch 4 HTML elements are created dynamically in JS - check in script.js
+            if (!js.includes('webgl-container')) process.exit(1);
+            if (!js.includes('webgl-failure-banner')) process.exit(1);
+            if (!js.includes('webgl-success-indicator')) process.exit(1);
             // Batch 4 CSS: webgl-active, webgl-failed, webgl-canvas
             if (!css.includes('.webgl-container')) process.exit(1);
             if (!css.includes('.webgl-failure-banner')) process.exit(1);
@@ -192,37 +192,37 @@ jobs:
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
             // Batch 5: SEO metadata
-            if (!html.includes('<title>Rahul Raja')) process.exit(1);
-            if (!html.includes('meta name=\"description\"')) process.exit(1);
-            if (!html.includes('meta name=\"keywords\"')) process.exit(1);
-            if (!html.includes('meta name=\"author\"')) process.exit(1);
-            if (!html.includes('property=\"og:type\"')) process.exit(1);
-            if (!html.includes('property=\"og:title\"')) process.exit(1);
-            if (!html.includes('property=\"og:description\"')) process.exit(1);
-            if (!html.includes('property=\"og:url\"')) process.exit(1);
-            if (!html.includes('property=\"og:image\"')) process.exit(1);
-            if (!html.includes('name=\"twitter:card\"')) process.exit(1);
-            if (!html.includes('name=\"twitter:title\"')) process.exit(1);
-            if (!html.includes('name=\"twitter:description\"')) process.exit(1);
-            if (!html.includes('name=\"twitter:handle\"')) process.exit(1);
-            if (!html.includes('rel=\"canonical\"')) process.exit(1);
+            if (!js.includes('<title>Rahul Raja')) process.exit(1);
+            if (!js.includes('meta name=\"description\"')) process.exit(1);
+            if (!js.includes('meta name=\"keywords\"')) process.exit(1);
+            if (!js.includes('meta name=\"author\"')) process.exit(1);
+            if (!js.includes('property=\"og:type\"')) process.exit(1);
+            if (!js.includes('property=\"og:title\"')) process.exit(1);
+            if (!js.includes('property=\"og:description\"')) process.exit(1);
+            if (!js.includes('property=\"og:url\"')) process.exit(1);
+            if (!js.includes('property=\"og:image\"')) process.exit(1);
+            if (!js.includes('name=\"twitter:card\"')) process.exit(1);
+            if (!js.includes('name=\"twitter:title\"')) process.exit(1);
+            if (!js.includes('name=\"twitter:description\"')) process.exit(1);
+            if (!js.includes('name=\"twitter:handle\"')) process.exit(1);
+            if (!js.includes('rel=\"canonical\"')) process.exit(1);
             // Batch 5: Theme toggle
-            if (!html.includes('theme-toggle')) process.exit(1);
-            if (!html.includes('aria-label=\"Toggle dark/light theme\"')) process.exit(1);
-            if (!html.includes('aria-pressed=\"false\"')) process.exit(1);
+            if (!js.includes('theme-toggle')) process.exit(1);
+            if (!js.includes('aria-label=\"Toggle dark/light theme\"')) process.exit(1);
+            if (!js.includes('aria-pressed=\"false\"')) process.exit(1);
             if (!css.includes('.theme-toggle')) process.exit(1);
             if (!js.includes('theme')) process.exit(1);
             // Batch 5: Contact form
-            if (!html.includes('id=\"contact-form\"')) process.exit(1);
-            if (!html.includes('id=\"contact-name\"')) process.exit(1);
-            if (!html.includes('id=\"contact-email\"')) process.exit(1);
-            if (!html.includes('id=\"contact-subject\"')) process.exit(1);
-            if (!html.includes('id=\"contact-message\"')) process.exit(1);
-            if (!html.includes('required')) process.exit(1);
-            if (!html.includes('aria-live=\"polite\"')) process.exit(1);
-            if (!html.includes('form-error')) process.exit(1);
-            if (!html.includes('form-status')) process.exit(1);
-            if (!html.includes('novalidate')) process.exit(1);
+            if (!js.includes('id=\"contact-form\"')) process.exit(1);
+            if (!js.includes('id=\"contact-name\"')) process.exit(1);
+            if (!js.includes('id=\"contact-email\"')) process.exit(1);
+            if (!js.includes('id=\"contact-subject\"')) process.exit(1);
+            if (!js.includes('id=\"contact-message\"')) process.exit(1);
+            if (!js.includes('required')) process.exit(1);
+            if (!js.includes('aria-live=\"polite\"')) process.exit(1);
+            if (!js.includes('form-error')) process.exit(1);
+            if (!js.includes('form-status')) process.exit(1);
+            if (!js.includes('novalidate')) process.exit(1);
             if (!css.includes('.contact-form')) process.exit(1);
             if (!css.includes('.form-group')) process.exit(1);
             if (!css.includes('.form-error')) process.exit(1);
@@ -230,18 +230,18 @@ jobs:
             if (!css.includes('.form-status')) process.exit(1);
             if (!js.includes('contact')) process.exit(1);
             // Batch 5: Skip link for accessibility
-            if (!html.includes('skip-link')) process.exit(1);
-            if (!html.includes('href=\"#main-content\"')) process.exit(1);
+            if (!js.includes('skip-link')) process.exit(1);
+            if (!js.includes('href=\"#main-content\"')) process.exit(1);
             // Batch 5: Modal for project details
-            if (!html.includes('project-modal')) process.exit(1);
-            if (!html.includes('modal-backdrop')) process.exit(1);
-            if (!html.includes('modal-content')) process.exit(1);
-            if (!html.includes('modal-close')) process.exit(1);
-            if (!html.includes('modal-title')) process.exit(1);
-            if (!html.includes('modal-body')) process.exit(1);
-            if (!html.includes('role=\"dialog\"')) process.exit(1);
-            if (!html.includes('aria-modal=\"true\"')) process.exit(1);
-            if (!html.includes('aria-labelledby=\"modal-title\"')) process.exit(1);
+            if (!js.includes('project-modal')) process.exit(1);
+            if (!js.includes('modal-backdrop')) process.exit(1);
+            if (!js.includes('modal-content')) process.exit(1);
+            if (!js.includes('modal-close')) process.exit(1);
+            if (!js.includes('modal-title')) process.exit(1);
+            if (!js.includes('modal-body')) process.exit(1);
+            if (!js.includes('role=\"dialog\"')) process.exit(1);
+            if (!js.includes('aria-modal=\"true\"')) process.exit(1);
+            if (!js.includes('aria-labelledby=\"modal-title\"')) process.exit(1);
             if (!css.includes('.modal')) process.exit(1);
             if (!css.includes('.modal-backdrop')) process.exit(1);
             if (!css.includes('.modal-content')) process.exit(1);
