@@ -192,7 +192,7 @@ jobs:
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
             // Batch 5: SEO metadata
-            if (!js.includes('<title>Rahul Raja')) process.exit(1);
+            if (!html.includes('<title>Rahul Raja')) process.exit(1);
             if (!js.includes('meta name=\"description\"')) process.exit(1);
             if (!js.includes('meta name=\"keywords\"')) process.exit(1);
             if (!js.includes('meta name=\"author\"')) process.exit(1);
@@ -207,7 +207,7 @@ jobs:
             if (!js.includes('name=\"twitter:handle\"')) process.exit(1);
             if (!js.includes('rel=\"canonical\"')) process.exit(1);
             // Batch 5: Theme toggle
-            if (!js.includes('theme-toggle')) process.exit(1);
+            if (!html.includes('theme-toggle')) process.exit(1);
             if (!js.includes('aria-label=\"Toggle dark/light theme\"')) process.exit(1);
             if (!js.includes('aria-pressed=\"false\"')) process.exit(1);
             if (!css.includes('.theme-toggle')) process.exit(1);
@@ -218,11 +218,11 @@ jobs:
             if (!js.includes('id=\"contact-email\"')) process.exit(1);
             if (!js.includes('id=\"contact-subject\"')) process.exit(1);
             if (!js.includes('id=\"contact-message\"')) process.exit(1);
-            if (!js.includes('required')) process.exit(1);
+            if (!html.includes('required')) process.exit(1);
             if (!js.includes('aria-live=\"polite\"')) process.exit(1);
-            if (!js.includes('form-error')) process.exit(1);
-            if (!js.includes('form-status')) process.exit(1);
-            if (!js.includes('novalidate')) process.exit(1);
+            if (!html.includes('form-error')) process.exit(1);
+            if (!html.includes('form-status')) process.exit(1);
+            if (!html.includes('novalidate')) process.exit(1);
             if (!css.includes('.contact-form')) process.exit(1);
             if (!css.includes('.form-group')) process.exit(1);
             if (!css.includes('.form-error')) process.exit(1);
@@ -230,15 +230,15 @@ jobs:
             if (!css.includes('.form-status')) process.exit(1);
             if (!js.includes('contact')) process.exit(1);
             // Batch 5: Skip link for accessibility
-            if (!js.includes('skip-link')) process.exit(1);
+            if (!html.includes('skip-link')) process.exit(1);
             if (!js.includes('href=\"#main-content\"')) process.exit(1);
             // Batch 5: Modal for project details
-            if (!js.includes('project-modal')) process.exit(1);
-            if (!js.includes('modal-backdrop')) process.exit(1);
-            if (!js.includes('modal-content')) process.exit(1);
-            if (!js.includes('modal-close')) process.exit(1);
-            if (!js.includes('modal-title')) process.exit(1);
-            if (!js.includes('modal-body')) process.exit(1);
+            if (!html.includes('project-modal')) process.exit(1);
+            if (!html.includes('modal-backdrop')) process.exit(1);
+            if (!html.includes('modal-content')) process.exit(1);
+            if (!html.includes('modal-close')) process.exit(1);
+            if (!html.includes('modal-title')) process.exit(1);
+            if (!html.includes('modal-body')) process.exit(1);
             if (!js.includes('role=\"dialog\"')) process.exit(1);
             if (!js.includes('aria-modal=\"true\"')) process.exit(1);
             if (!js.includes('aria-labelledby=\"modal-title\"')) process.exit(1);
