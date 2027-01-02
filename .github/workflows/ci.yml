@@ -19,12 +19,12 @@ jobs:
           node -e "
             const fs = require('fs');
             const html = fs.readFileSync('index.html', 'utf8');
-            if (!js.includes('<!DOCTYPE html>')) process.exit(1);
-            if (!js.includes('<html')) process.exit(1);
-            if (!js.includes('</html>')) process.exit(1);
+            if (!html.includes('<!DOCTYPE html>')) process.exit(1);
+            if (!html.includes('<html')) process.exit(1);
+            if (!html.includes('</html>')) process.exit(1);
             if (!js.includes('id=\"ascii-canvas\"')) process.exit(1);
-            if (!js.includes('mobile-fallback')) process.exit(1);
-            if (!js.includes('portfolio-nav')) process.exit(1);
+            if (!html.includes('mobile-fallback')) process.exit(1);
+            if (!html.includes('portfolio-nav')) process.exit(1);
             // Eight navigation targets
             if (!js.includes('data-section=\"hero\"')) process.exit(1);
             if (!js.includes('data-section=\"my-story\"')) process.exit(1);
@@ -117,7 +117,7 @@ jobs:
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
             if (!js.includes('ascii-canvas')) process.exit(1);
-            if (!js.includes('mobile-fallback')) process.exit(1);
+            if (!html.includes('mobile-fallback')) process.exit(1);
             if (!css.includes('.ascii-canvas')) process.exit(1);
             if (!css.includes('.particle')) process.exit(1);
             if (!css.includes('@media (prefers-reduced-motion')) process.exit(1);
@@ -136,7 +136,7 @@ jobs:
             const html = fs.readFileSync('index.html', 'utf8');
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
-            if (!js.includes('portfolio-nav')) process.exit(1);
+            if (!html.includes('portfolio-nav')) process.exit(1);
             if (!js.includes('id=\"about\"')) process.exit(1);
             if (!js.includes('id=\"projects\"')) process.exit(1);
             if (!js.includes('id=\"contact\"')) process.exit(1);
