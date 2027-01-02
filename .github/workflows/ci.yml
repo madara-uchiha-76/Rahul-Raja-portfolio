@@ -22,27 +22,27 @@ jobs:
             if (!html.includes('<!DOCTYPE html>')) process.exit(1);
             if (!html.includes('<html')) process.exit(1);
             if (!html.includes('</html>')) process.exit(1);
-            if (!js.includes('id=\"ascii-canvas\"')) process.exit(1);
+            if (!html.includes('id=\"ascii-canvas\"')) process.exit(1);
             if (!html.includes('mobile-fallback')) process.exit(1);
             if (!html.includes('portfolio-nav')) process.exit(1);
             // Eight navigation targets
-            if (!js.includes('data-section=\"hero\"')) process.exit(1);
-            if (!js.includes('data-section=\"my-story\"')) process.exit(1);
-            if (!js.includes('data-section=\"about\"')) process.exit(1);
-            if (!js.includes('data-section=\"skills\"')) process.exit(1);
-            if (!js.includes('data-section=\"projects\"')) process.exit(1);
-            if (!js.includes('data-section=\"education\"')) process.exit(1);
-            if (!js.includes('data-section=\"contact\"')) process.exit(1);
-            if (!js.includes('data-section=\"footer\"')) process.exit(1);
+            if (!html.includes('data-section=\"hero\"')) process.exit(1);
+            if (!html.includes('data-section=\"my-story\"')) process.exit(1);
+            if (!html.includes('data-section=\"about\"')) process.exit(1);
+            if (!html.includes('data-section=\"skills\"')) process.exit(1);
+            if (!html.includes('data-section=\"projects\"')) process.exit(1);
+            if (!html.includes('data-section=\"education\"')) process.exit(1);
+            if (!html.includes('data-section=\"contact\"')) process.exit(1);
+            if (!html.includes('data-section=\"footer\"')) process.exit(1);
             // Eight section IDs
-            if (!js.includes('id=\"hero\"')) process.exit(1);
-            if (!js.includes('id=\"my-story\"')) process.exit(1);
-            if (!js.includes('id=\"about\"')) process.exit(1);
-            if (!js.includes('id=\"skills\"')) process.exit(1);
-            if (!js.includes('id=\"projects\"')) process.exit(1);
-            if (!js.includes('id=\"education\"')) process.exit(1);
-            if (!js.includes('id=\"contact\"')) process.exit(1);
-            if (!js.includes('id=\"footer\"')) process.exit(1);
+            if (!html.includes('id=\"hero\"')) process.exit(1);
+            if (!html.includes('id=\"my-story\"')) process.exit(1);
+            if (!html.includes('id=\"about\"')) process.exit(1);
+            if (!html.includes('id=\"skills\"')) process.exit(1);
+            if (!html.includes('id=\"projects\"')) process.exit(1);
+            if (!html.includes('id=\"education\"')) process.exit(1);
+            if (!html.includes('id=\"contact\"')) process.exit(1);
+            if (!html.includes('id=\"footer\"')) process.exit(1);
             console.log('HTML validation passed — all eight sections present');
           "
 
@@ -137,9 +137,9 @@ jobs:
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
             if (!html.includes('portfolio-nav')) process.exit(1);
-            if (!js.includes('id=\"about\"')) process.exit(1);
-            if (!js.includes('id=\"projects\"')) process.exit(1);
-            if (!js.includes('id=\"contact\"')) process.exit(1);
+            if (!html.includes('id=\"about\"')) process.exit(1);
+            if (!html.includes('id=\"projects\"')) process.exit(1);
+            if (!html.includes('id=\"contact\"')) process.exit(1);
             if (!css.includes('.section')) process.exit(1);
             if (!css.includes('.nav-link')) process.exit(1);
             if (!css.includes('.section-title')) process.exit(1);
