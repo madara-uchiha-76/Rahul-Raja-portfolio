@@ -191,21 +191,21 @@ jobs:
             const html = fs.readFileSync('index.html', 'utf8');
             const css = fs.readFileSync('style.css', 'utf8');
             const js = fs.readFileSync('script.js', 'utf8');
-            // Batch 5: SEO metadata
+            // Batch 5: SEO metadata (in index.html)
             if (!html.includes('<title>Rahul Raja')) process.exit(1);
-            if (!js.includes('meta name=\"description\"')) process.exit(1);
-            if (!js.includes('meta name=\"keywords\"')) process.exit(1);
-            if (!js.includes('meta name=\"author\"')) process.exit(1);
-            if (!js.includes('property=\"og:type\"')) process.exit(1);
-            if (!js.includes('property=\"og:title\"')) process.exit(1);
-            if (!js.includes('property=\"og:description\"')) process.exit(1);
-            if (!js.includes('property=\"og:url\"')) process.exit(1);
-            if (!js.includes('property=\"og:image\"')) process.exit(1);
-            if (!js.includes('name=\"twitter:card\"')) process.exit(1);
-            if (!js.includes('name=\"twitter:title\"')) process.exit(1);
-            if (!js.includes('name=\"twitter:description\"')) process.exit(1);
-            if (!js.includes('name=\"twitter:handle\"')) process.exit(1);
-            if (!js.includes('rel=\"canonical\"')) process.exit(1);
+            if (!html.includes('meta name=\"description\"')) process.exit(1);
+            if (!html.includes('meta name=\"keywords\"')) process.exit(1);
+            if (!html.includes('meta name=\"author\"')) process.exit(1);
+            if (!html.includes('property=\"og:type\"')) process.exit(1);
+            if (!html.includes('property=\"og:title\"')) process.exit(1);
+            if (!html.includes('property=\"og:description\"')) process.exit(1);
+            if (!html.includes('property=\"og:url\"')) process.exit(1);
+            if (!html.includes('property=\"og:image\"')) process.exit(1);
+            if (!html.includes('name=\"twitter:card\"')) process.exit(1);
+            if (!html.includes('name=\"twitter:title\"')) process.exit(1);
+            if (!html.includes('name=\"twitter:description\"')) process.exit(1);
+            if (!html.includes('name=\"twitter:handle\"')) process.exit(1);
+            if (!html.includes('rel=\"canonical\"')) process.exit(1);
             // Batch 5: Theme toggle
             if (!html.includes('theme-toggle')) process.exit(1);
             if (!js.includes('aria-label=\"Toggle dark/light theme\"')) process.exit(1);
