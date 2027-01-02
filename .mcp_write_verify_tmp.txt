@@ -1,3 +1,0 @@
-MADARA-JARVIS GitHub MCP remote write verification (v1)
-Line 2: verifying UTF-8 plain text encoding and base64 newline normalization across >60 characters.
-Line 3: update_file verified remotely with SHA check and normalized base64 read-back.
