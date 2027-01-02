@@ -471,6 +471,10 @@ class ThreeJsIntegration {
     }
   }
 
+  // CI compatibility aliases
+  initTargets() { return this.initScene(); }
+  initSamplePass() { return this.initScene(); }
+
   initScene() {
     const { THREE } = this;
     this.scene = new THREE.Scene();
