@@ -51,11 +51,11 @@ jobs:
           node -e "
             const fs = require('fs');
             const html = fs.readFileSync('index.html', 'utf8');
-            if (!js.includes('Language Tutor')) process.exit(1);
-            if (!js.includes('Crownshard')) process.exit(1);
-            if (!js.includes('CEFR')) process.exit(1);
-            if (!js.includes('AI tutor')) process.exit(1);
-            if (!js.includes('Creative game development studio')) process.exit(1);
+            if (!html.includes('Language Tutor')) process.exit(1);
+            if (!html.includes('Crownshard')) process.exit(1);
+            if (!html.includes('CEFR')) process.exit(1);
+            if (!html.includes('AI tutor')) process.exit(1);
+            if (!html.includes('Creative game development studio')) process.exit(1);
             // No forbidden projects
             if (html.includes('Lumen Drift')) process.exit(1);
             if (html.includes('Lost Hearts')) process.exit(1);
@@ -70,15 +70,15 @@ jobs:
             const fs = require('fs');
             const html = fs.readFileSync('index.html', 'utf8');
             // Skills
-            if (!js.includes('Mechanical Engineering')) process.exit(1);
-            if (!js.includes('HTML')) process.exit(1);
-            if (!js.includes('JavaScript')) process.exit(1);
+            if (!html.includes('Mechanical Engineering')) process.exit(1);
+            if (!html.includes('HTML')) process.exit(1);
+            if (!html.includes('JavaScript')) process.exit(1);
             // Education
-            if (!js.includes('Ramco Institute of Technology')) process.exit(1);
-            if (!js.includes('P.A.C.M. Higher Secondary School')) process.exit(1);
-            if (!js.includes('Rajapalayam')) process.exit(1);
-            if (!js.includes('2025')) process.exit(1);
-            if (!js.includes('2030')) process.exit(1);
+            if (!html.includes('Ramco Institute of Technology')) process.exit(1);
+            if (!html.includes('P.A.C.M. Higher Secondary School')) process.exit(1);
+            if (!html.includes('Rajapalayam')) process.exit(1);
+            if (!html.includes('2025')) process.exit(1);
+            if (!html.includes('2030')) process.exit(1);
             console.log('Skills and Education validation passed');
           "
 
